@@ -45,14 +45,14 @@ public class ChatContextService {
     private static final Map<String, List<String>> SERVICE_TOOL_MAP = Map.of(
             "Disabled Parking Card", List.of("create_parking_card"),
             "Medical Device Service", List.of(
-                    // "list_assistive_devices",
-                    // "submit_medical_device_aid_request",
-                    // "get_medical_device_aid_request",
-                    // "list_medical_device_aid_requests",
-                    "submit_disability_evaluation_request",
-                    // "generate_hospital_letter",
-                    "validate_disability_submission_eligibility"
-                    // "get_available_services_with_registration_status"
+                    "list_assistive_devices",
+                    "submit_medical_device_aid_request",
+                    "get_medical_device_aid_request",
+                    "list_medical_device_aid_requests"
+//                    "submit_disability_evaluation_request",
+//                    "generate_hospital_letter",
+//                    "validate_disability_submission_eligibility",
+//                    "get_available_services_with_registration_status"
             ),
             "Maid Service", List.of("request_house_maid"),
             "Home Checkup", List.of("request_home_checkup")

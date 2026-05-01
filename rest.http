@@ -5,9 +5,13 @@ POST http://localhost:8080/api/users/login
 Content-Type: application/json
 
 {
-    "userId": "u100",
-    "password": "1234"
+    "username": "ah.ibrahim",
+    "password": "Sumerge@2026"
 }
+
+###
+# Get stored user info by nationalId (after login)
+GET http://localhost:8080/api/users/info/1068469418 HTTP/1.1
 
 ###
 GET http://localhost:8080/api/users/u100/services HTTP/1.1

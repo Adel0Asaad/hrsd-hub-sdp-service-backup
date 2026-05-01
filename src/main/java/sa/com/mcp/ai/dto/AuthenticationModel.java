@@ -3,20 +3,20 @@ package sa.com.mcp.ai.dto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 
-@Schema(description = "Login request payload.")
+@Schema(description = "Login request payload for HRSD authentication.")
 public record AuthenticationModel(
 
     @Schema(
-        description = "The unique identifier of the user, e.g. 'u100', 'u300'.",
-        example = "u100",
+        description = "The username for HRSD authentication.",
+        example = "ah.ibrahim",
         requiredMode = Schema.RequiredMode.REQUIRED
     )
     @NotBlank
-    String userId,
+    String username,
 
     @Schema(
-        description = "The user's password. Any non-empty value is accepted in this POC.",
-        example = "pass",
+        description = "The user's password for HRSD authentication.",
+        example = "password",
         requiredMode = Schema.RequiredMode.REQUIRED
     )
     @NotBlank

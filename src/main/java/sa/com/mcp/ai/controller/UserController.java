@@ -18,9 +18,11 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 import sa.com.mcp.ai.dto.AuthenticationModel;
 import sa.com.mcp.ai.dto.ChatContextResponse;
+import sa.com.mcp.ai.dto.LoginResponse;
 import sa.com.mcp.ai.dto.ServicesResponse;
 import sa.com.mcp.ai.dto.UserResponse;
 import sa.com.mcp.ai.model.User;
+import sa.com.mcp.ai.service.AuthenticationService;
 import sa.com.mcp.ai.service.ChatContextService;
 import sa.com.mcp.ai.service.UserService;
 import sa.com.mcp.ai.service.UserServicesService;
@@ -33,15 +35,18 @@ public class UserController {
     private final UserService svc;
     private final UserServicesService userServicesService;
     private final ChatContextService chatContextService;
+    private final AuthenticationService authenticationService;
 
     public UserController(
             UserService svc,
             UserServicesService userServicesService,
-            ChatContextService chatContextService
+            ChatContextService chatContextService,
+            AuthenticationService authenticationService
     ) {
         this.svc = svc;
         this.userServicesService = userServicesService;
         this.chatContextService = chatContextService;
+        this.authenticationService = authenticationService;
     }
 
     @GetMapping("/{id}")
@@ -77,17 +82,18 @@ public class UserController {
     @PostMapping("/login")
     @Operation(
         summary = "Login",
-        description = "Authenticate a user by userId and password. "
-            + "Returns the full user profile on success. In this POC, any non-empty password is accepted.",
+        description = "Authenticate a user against HRSD API and retrieve employee details. "
+            + "Returns complete user profile including access token and employee information. "
+            + "The user info is stored for later use with the MCP server.",
         responses = {
             @ApiResponse(responseCode = "200", description = "Login successful",
-                content = @Content(schema = @Schema(implementation = UserResponse.class))),
-            @ApiResponse(responseCode = "404", description = "User not found for the given userId")
+                content = @Content(schema = @Schema(implementation = LoginResponse.class))),
+            @ApiResponse(responseCode = "401", description = "Authentication failed"),
+            @ApiResponse(responseCode = "503", description = "HRSD service unavailable")
         }
     )
-    public UserResponse login(@RequestBody AuthenticationModel authenticationModel) {
-        User u = svc.getRequired(authenticationModel.userId());
-        return new UserResponse(u.getId(), u.getName(), u.isDisabled(), u.getRole());
+    public LoginResponse login(@RequestBody AuthenticationModel authenticationModel) {
+        return authenticationService.login(authenticationModel.username(), authenticationModel.password());
     }
 
     @GetMapping("/{id}/services")
@@ -136,5 +142,28 @@ public class UserController {
         @PathVariable String id
     ) {
         return chatContextService.buildBundle(id);
+    }
+
+    @GetMapping("/info/{nationalId}")
+    @Operation(
+        summary = "Get Stored User Info",
+        description = "Retrieve the stored user information by nationalId. "
+            + "This endpoint is used by the MCP server to access user details after login.",
+        responses = {
+            @ApiResponse(responseCode = "200", description = "User info found",
+                content = @Content(schema = @Schema(implementation = LoginResponse.class))),
+            @ApiResponse(responseCode = "404", description = "User info not found for the given nationalId")
+        }
+    )
+    public LoginResponse getStoredUserInfo(
+        @Parameter(
+            description = "National ID of the user.",
+            required = true,
+            example = "1068469418",
+            schema = @Schema(type = "string")
+        )
+        @PathVariable String nationalId
+    ) {
+        return authenticationService.getStoredUserInfo(nationalId);
     }
 }

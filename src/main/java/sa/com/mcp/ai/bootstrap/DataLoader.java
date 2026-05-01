@@ -38,6 +38,7 @@ public class DataLoader implements CommandLineRunner {
         // Service assignments — independent of role; determines tool eligibility.
         userServiceRepository.save(new Services("1", "u100", "Disabled Parking Card",  "بطاقة صف السيارة"));
         userServiceRepository.save(new Services("2", "u100", "Medical Device Service", "خدمة الاجهزة الطبية"));
+        userServiceRepository.save(new Services("5", "u100", "Vacation Services", "خدمة الاجازات"));
 
         userServiceRepository.save(new Services("3", "u300", "Maid Service", "مساعدة منزلية"));
         userServiceRepository.save(new Services("4", "u300", "Home Checkup", "فحص منزلي"));

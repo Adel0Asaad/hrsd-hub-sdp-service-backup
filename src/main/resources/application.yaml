@@ -16,6 +16,13 @@ spring:
       enabled: true
       path: /h2-console
 
+# HRSD External API Configuration
+hrsd:
+  api:
+    base-url: https://api-ext-test.hrsd.gov.sa/hrsd-dev/mobile-app/v1
+    client-id: a8b1d8a358f758d55e8eefbe3966d7b9
+    client-secret: 96b9c50a555013bd7e84f69a07c04114
+
 # SpringDoc / OpenAPI
 springdoc:
   api-docs:

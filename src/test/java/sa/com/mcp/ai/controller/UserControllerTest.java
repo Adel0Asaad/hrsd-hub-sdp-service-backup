@@ -20,6 +20,7 @@ import org.springframework.web.server.ResponseStatusException;
 import sa.com.mcp.ai.dto.ChatContextResponse;
 import sa.com.mcp.ai.model.Services;
 import sa.com.mcp.ai.model.User;
+import sa.com.mcp.ai.service.AuthenticationService;
 import sa.com.mcp.ai.service.ChatContextService;
 import sa.com.mcp.ai.service.UserService;
 import sa.com.mcp.ai.service.UserServicesService;
@@ -36,6 +37,7 @@ class UserControllerTest {
     @MockitoBean private UserService userService;
     @MockitoBean private UserServicesService userServicesService;
     @MockitoBean private ChatContextService chatContextService;
+    @MockitoBean private AuthenticationService authenticationService;
 
     /* ------------------------------------------------------------------ */
     /*  GET /api/users/{id}                                                */
